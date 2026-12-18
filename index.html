@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#240407">
+<meta name="description" content="تطبيق دادية للمحاسبة — نظام الحسابات وإدارة المخزون والديون للأندرويد بدون إنترنت.">
+<title>دادية للمحاسبة | التحميل الرسمي للأندرويد</title>
+<style>
+:root {
+  --bg-deep: #1A0205;
+  --bg-mid: #240407;
+  --card: #3E090F;
+  --card-2: #520F16;
+  --border: #7E2029;
+  --accent: #D14250;
+  --accent-light: #EB7A85;
+  --accent-glow: rgba(209, 66, 80, 0.35);
+  --green: #69F0AE;
+  --green-dark: #1F7A4D;
+  --warn: #FFD166;
+  --text: #FFFFFF;
+  --label: #FFE0E3;
+  --muted: #E6B5BC;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top center, #4A0C13 0%, #240407 45%, #140204 100%);
+  color: var(--text);
+  font-family: Tahoma, 'Segoe UI', 'Noto Sans Arabic', Arial, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(36, 4, 7, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #D94857, #9E2430);
+  border: 1.5px solid #FFA3AC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+}
+.brand-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFF;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13.5px;
+  color: var(--label);
+}
+.nav-links a:hover { color: #FFF; }
+@media (max-width: 680px) {
+  .nav-links { display: none; }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 13px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: linear-gradient(135deg, #E04F5D, #B82937);
+  border-color: #FFA3AC;
+  color: #FFF;
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-whatsapp {
+  background: linear-gradient(135deg, #25A863, #187544);
+  border-color: var(--green);
+  color: #FFF;
+  box-shadow: 0 8px 22px rgba(31, 122, 77, 0.35);
+}
+.btn-whatsapp:hover { filter: brightness(1.08); }
+.btn-sm {
+  padding: 8px 15px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+/* Hero Section */
+.hero {
+  padding: 48px 0 36px;
+  text-align: center;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(105, 240, 174, 0.14);
+  border: 1px solid rgba(105, 240, 174, 0.45);
+  color: var(--green);
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 6vw, 44px);
+  font-weight: 900;
+  line-height: 1.25;
+}
+.hero h1 span {
+  color: #FFA3AC;
+}
+.hero p {
+  max-width: 650px;
+  margin: 0 auto 26px;
+  font-size: 15.5px;
+  color: var(--label);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.app-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 20px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.app-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Phone Mockup Preview */
+.preview-card {
+  max-width: 420px;
+  margin: 30px auto 0;
+  background: linear-gradient(180deg, var(--card-2), var(--card));
+  border: 2px solid var(--accent-light);
+  border-radius: 26px;
+  padding: 16px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+  text-align: right;
+}
+.mock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.mock-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.mock-kpi {
+  background: rgba(36, 4, 7, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+}
+.mock-kpi small { display: block; font-size: 11px; color: var(--muted); }
+.mock-kpi b { font-size: 15px; color: #FFF; }
+.mock-kpi.profit b { color: var(--green); }
+.mock-kpi.warn b { color: var(--warn); }
+
+/* Sections */
+.section {
+  padding: 36px 0;
+}
+.section-head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.section-head h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 800;
+}
+.section-head p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Features Grid */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+@media (max-width: 820px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 540px) {
+  .grid-3 { grid-template-columns: 1fr; }
+}
+
+.feat-card {
+  background: linear-gradient(180deg, var(--card-2) 0%, var(--card) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.feat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(209, 66, 80, 0.22);
+  border: 1px solid var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+.feat-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #FFF;
+}
+.feat-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--label);
+  opacity: 0.92;
+}
+
+/* Install Steps */
+.steps-box {
+  background: linear-gradient(180deg, var(--card-2), var(--card));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+}
+.step-item:last-child { border-bottom: none; }
+.step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 1.5px solid #FFA3AC;
+  color: #FFF;
+  font-weight: 800;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.step-text b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+.step-text span { font-size: 13px; color: var(--muted); }
+
+/* CTA Banner */
+.cta-box {
+  background: linear-gradient(135deg, #7A1822, #3D080E);
+  border: 1.5px solid var(--accent-light);
+  border-radius: 22px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+}
+.cta-box h2 { margin: 0 0 8px; font-size: 22px; }
+.cta-box p { margin: 0 0 18px; color: var(--label); font-size: 14px; }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 22px 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 24px;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="2" width="16" height="20" rx="3"></rect>
+          <line x1="8" y1="7" x2="16" y2="7"></line>
+          <line x1="8" y1="12" x2="10" y2="12"></line>
+          <line x1="14" y1="12" x2="16" y2="12"></line>
+          <line x1="8" y1="16" x2="16" y2="16"></line>
+        </svg>
+      </div>
+      <div class="brand-name">دادية للمحاسبة</div>
+    </div>
+    <div class="nav-links">
+      <a href="#features">المميزات</a>
+      <a href="#install">طريقة التثبيت</a>
+      <a href="#contact">الدعم الفني</a>
+    </div>
+    <a href="#" id="navDownloadBtn" class="btn btn-primary btn-sm">تحميل APK</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-badge">✓ يعمل 100% بدون إنترنت • للأندرويد</div>
+    <h1>أدِر محلك وحساباتك بذكاء مع <span>دادية للمحاسبة</span></h1>
+    <p>تطبيق محاسبة ومخزون عربي متكامل لأصحاب المحلات والورش والتجار. احسب أرباحك الحقيقية، تابع ديون العملاء والموردين، امسح الباركود، واحفظ نسخك الاحتياطية بكل سهولة من جوالك.</p>
+
+    <div class="hero-actions">
+      <a href="#" id="heroDownloadBtn" class="btn btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>تحميل التطبيق مجاناً (APK)</span>
+      </a>
+      <a href="#" id="heroWhatsappBtn" target="_blank" class="btn btn-whatsapp">
+        <span>💬 تواصل عبر واتساب</span>
+      </a>
+    </div>
+
+    <div class="app-meta">
+      <span>📱 أندرويد 7.0 فأحدث</span>
+      <span id="metaVersion">⚡ الإصدار: 1.0.0</span>
+      <span>🔒 حفظ محلي آمن</span>
+      <span>🌍 تعدد العملات (ر.ي / ر.س / $)</span>
+    </div>
+
+    <!-- App Preview Mockup -->
+    <div class="preview-card">
+      <div class="mock-top">
+        <div>
+          <strong style="font-size:15px;">دادية للمحاسبة</strong>
+          <div style="font-size:11px; color:var(--muted);">ملخص الأرباح والحسابات</div>
+        </div>
+        <span style="font-size:11px; color:var(--green); background:rgba(105,240,174,0.14); padding:3px 9px; border-radius:999px; border:1px solid rgba(105,240,174,0.4);">حفظ تلقائي ✓</span>
+      </div>
+      <div class="mock-kpis">
+        <div class="mock-kpi profit">
+          <small>صافي الربح الحقيقي</small>
+          <b>محسوب تلقائياً ✓</b>
+        </div>
+        <div class="mock-kpi">
+          <small>إدارة المخزون</small>
+          <b>تنبيه قبل النفاد</b>
+        </div>
+        <div class="mock-kpi warn">
+          <small>ديون العملاء والموردين</small>
+          <b>كشف حساب فوري</b>
+        </div>
+        <div class="mock-kpi">
+          <small>تصدير ومشاركة</small>
+          <b>Excel + واتساب</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Features -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>كل ما يحتاجه متجرك في تطبيق واحد</h2>
+      <p>مصمم ليكون سريعاً، واضحاً، ويعمل في أي وقت بدون الحاجة للإنترنت</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>صافي الربح الحقيقي</h3>
+        <p>يعرض لك مجمل الربح، المصروفات، وصافي الربح الحقيقي يومياً وأسبوعياً وشهرياً مع رسم بياني واضح.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon">📦</div>
+        <h3>المخزون وقارئ الباركود</h3>
+        <p>امسح الباركود بكاميرا الجوال بدون نت لإضافة الأصناف أو البيع السريع، مع تنبيهات تلقائية عند انخفاض الكمية.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon">👥</div>
+        <h3>العملاء والموردون والديون</h3>
+        <p>سجّل المبيعات الآجلة والدفعات الجزئية، استورد أرقام عملائك من جهات الاتصال بدون نت، وأرسل كشف الحساب عبر واتساب.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon">💱</div>
+        <h3>تعدد العملات</h3>
+        <p>يدعم الريال اليمني، الريال السعودي، الدولار الأمريكي، مع إمكانية إضافة أي عملة أخرى وتحديد العملة الافتراضية.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon">🔐</div>
+        <h3>حماية بالبصمة ورمز PIN</h3>
+        <p>احمِ حساباتك وأسرار متجرك بقفل البصمة أو الوجه ورمز سري، مع آلة حاسبة عائمة مدمجة داخل التطبيق.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon">💾</div>
+        <h3>نسخ احتياطي وتصدير Excel</h3>
+        <p>احفظ نسخة احتياطية كاملة بضغطة زر وشاركها، وصدّر جميع جداولك (الأصناف، المبيعات، العملاء) لملفات CSV متوافقة مع Excel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Install Steps -->
+<section class="section" id="install">
+  <div class="container">
+    <div class="section-head">
+      <h2>طريقة التثبيت على الأندرويد</h2>
+      <p>خطوات بسيطة تستغرق أقل من دقيقة</p>
+    </div>
+    <div class="steps-box">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <b>حمّل ملف التطبيق (APK)</b>
+          <span>اضغط على زر «تحميل التطبيق مجاناً» بالأعلى وانتظر اكتمال التنزيل.</span>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <b>اسمح بالتثبيت من هذا المصدر</b>
+          <span>عند فتح الملف لأول مرة، قد يطلب الجوال السماح بالتثبيت من المتصفح — اضغط «الإعدادات» وفعّل الخيار ثم ارجع واضغط «تثبيت».</span>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <b>ابدأ عملك فوراً بدون إنترنت</b>
+          <span>افتح «دادية للمحاسبة»، أضف اسم متجرك وأصنافك، وابدأ تسجيل فواتيرك بكل سهولة.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / Contact -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="cta-box">
+      <h2>هل لديك استفسار أو تحتاج دعماً فنياً؟</h2>
+      <p>تواصل معنا مباشرة عبر واتساب لأي استفسار أو اقتراح أو طلب نسخة مخصصة لمتجرك.</p>
+      <div class="hero-actions" style="margin-bottom:0;">
+        <a href="#" id="footerDownloadBtn" class="btn btn-primary">تحميل دادية للمحاسبة</a>
+        <a href="#" id="footerWhatsappBtn" target="_blank" class="btn btn-whatsapp">تواصل واتساب الآن</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © <span id="yr"></span> <strong>دادية للمحاسبة</strong> — جميع الحقوق محفوظة.
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// إعداداتك الخاصة — عدّل هذين السطرين فقط قبل رفع الموقع
+// ============================================================
+const SITE_CONFIG = {
+  apkDownloadUrl: "dadiah.apk",
+  whatsappNumber: "9677797545500",
+  whatsappMessage: "السلام عليكم، أريد الاستفسار عن تطبيق دادية للمحاسبة",
+  appVersion: "1.0.7"
+};
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+document.getElementById('metaVersion').textContent = "⚡ الإصدار: " + SITE_CONFIG.appVersion;
+
+const waUrl = "https://wa.me/" + SITE_CONFIG.whatsappNumber + "?text=" + encodeURIComponent(SITE_CONFIG.whatsappMessage);
+['navDownloadBtn', 'heroDownloadBtn', 'footerDownloadBtn'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.href = SITE_CONFIG.apkDownloadUrl;
+});
+['heroWhatsappBtn', 'footerWhatsappBtn'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.href = waUrl;
+});
+</script>
+</body>
+</html>
